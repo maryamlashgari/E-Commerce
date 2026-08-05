@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Application.Features.Products.CreateProcuct
 {
-    public class CreateProcuctRequest
+    public class CreateProductRequest
     {
         public int CategoryId { get; set; }
         public string Name { get; set; }
