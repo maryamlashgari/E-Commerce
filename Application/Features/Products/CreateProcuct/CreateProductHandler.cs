@@ -1,5 +1,5 @@
-﻿using Application.Interfaces;
-using Application.Interfaces.Repositories;
+﻿using Application.Interfaces.Repositories;
+using Application.Interfaces.UnitOfWork;
 using Domain.Entities;
 using System;
 using System.Collections.Generic;

@@ -28,6 +28,9 @@ namespace Domain.Entities
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new InvalidOperationException("The name must not be Empty!");
+
+            if (name.Length > 200)
+                throw new InvalidOperationException("The Length of name must not be more than 200 charactors");
             if (price < 0)
                 throw new InvalidOperationException("The price is not valid!");
             if (stockQuantity < 0)
