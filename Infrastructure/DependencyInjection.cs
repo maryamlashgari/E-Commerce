@@ -1,4 +1,9 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Application.Interfaces.Repositories;
+using Application.Interfaces.UnitOfWork;
+using Infrastructure.Persistence;
+using Infrastructure.Persistence.Repositories;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -10,7 +15,14 @@ namespace Infrastructure
     {
         public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
         {
-            //
+            //Dear ASP.NET Core, whenever someone needs an ApplicationDbContext, this is how you should create it.
+            services.AddDbContext<ApplicationDbContext>(options => {
+                options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
+            });
+
+            //When a class asks for IUnitOfWork, create a UnitOfWork object.
+            services.AddScoped<IUnitOfWork,UnitOfWork>();
+            services.AddScoped<IProductRepository, ProductRepository>();
             //
             //
             return services;
