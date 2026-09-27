@@ -12,10 +12,14 @@ namespace Infrastructure.Persistence.Configurations
         public void Configure(EntityTypeBuilder<Product> builder)
         {
             //Imagine EF Core asks you:
-            //"Maryam, how should I save a Product in the database?"
+            //"Maryam, how should I save a Product Table in the database?"
             builder.ToTable("Products");
             builder.Property(p => p.Name).IsRequired().HasMaxLength(200);
             builder.Property(p => p.Price).HasPrecision(18, 2);
+            builder.HasOne<Category>()
+                   .WithMany()
+                   .HasForeignKey(f => f.CategoryId)
+                   .IsRequired();
         }
     }
 }
