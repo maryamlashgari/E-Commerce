@@ -50,6 +50,7 @@ namespace Domain.Entities
             OrderNumber = orderNumber.Trim();
             ShippingAddress = shippingAddress.Trim();
             PaymentMethod = PaymentMethod.Unknown;
+            CreatedAt= DateTime.UtcNow;
         }
 
         private void ReCalculateTotalAmount()

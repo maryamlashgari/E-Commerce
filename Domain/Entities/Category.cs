@@ -17,6 +17,7 @@ namespace Domain.Entities
             Validate(name, description);
             Name = name.Trim();
             Description = description.Trim();
+            CreatedAt = DateTime.UtcNow;
         }
 
         private static void Validate(string name, string description)
@@ -32,6 +33,7 @@ namespace Domain.Entities
             Validate(name, description);
             Name = name.Trim();
             Description = description.Trim();
+            ModifiedAt = DateTime.UtcNow;
         }
     }
 }

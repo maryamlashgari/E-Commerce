@@ -42,6 +42,7 @@ namespace Domain.Entities
             ProductName = productName.Trim();
             Quantity = quantity;
             UnitPrice = unitPrice;
+            CreatedAt = DateTime.Now;
         }
     }
 }

@@ -35,6 +35,7 @@ namespace Domain.Entities
             FirstName = firstName.Trim();
             LastName = lastName.Trim();
             Email = email.Trim();
+            CreatedAt = DateTime.Now;
         }
 
         public void Update(string firstName, string lastName, string email)
@@ -43,6 +44,7 @@ namespace Domain.Entities
             FirstName = firstName.Trim();
             LastName = lastName.Trim();
             Email = email.Trim();
+            ModifiedAt = DateTime.Now;
         }
     }
 }

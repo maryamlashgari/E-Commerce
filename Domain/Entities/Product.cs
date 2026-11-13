@@ -44,6 +44,7 @@ namespace Domain.Entities
             Description = description;
             Price = price;
             StockQuantity = stockQuantity;
+            CreatedAt = DateTime.UtcNow;
         }
 
         public void Update(int categoryId, string name, string description, decimal price, int stockQuantity)
@@ -54,6 +55,7 @@ namespace Domain.Entities
             Description = description;
             Price = price;
             StockQuantity = stockQuantity;
+            ModifiedAt = DateTime.UtcNow;
         }
     }
 }

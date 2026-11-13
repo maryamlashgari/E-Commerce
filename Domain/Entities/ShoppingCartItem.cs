@@ -21,6 +21,7 @@ namespace Domain.Entities
             Validate(quantity);
             ProductId = productId;
             Quantity = quantity;
+            CreatedAt = DateTime.Now;
         }
 
         private static void Validate(int quantity)
@@ -32,6 +33,7 @@ namespace Domain.Entities
         {
             Validate(quantity);
             Quantity = quantity;
+            ModifiedAt= DateTime.Now;
         }
     }
 }

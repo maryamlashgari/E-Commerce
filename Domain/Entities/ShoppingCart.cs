@@ -28,6 +28,7 @@ namespace Domain.Entities
         public ShoppingCart(int? customerId)
         {
             CustomerId = customerId;
+            CreatedAt = DateTime.UtcNow;
         }
 
         public void AddItem(int productId)
@@ -57,6 +58,7 @@ namespace Domain.Entities
                 throw new InvalidOperationException("Customer is required.");
 
             CustomerId = customerId;
+            ModifiedAt = DateTime.UtcNow;
         }
 
     }
