@@ -11,7 +11,7 @@ namespace UI.Controllers
 
         public ProductsController(CreateProductHandler createProductHandler)
         {
-            this._createProductHandler = createProductHandler;
+            _createProductHandler = createProductHandler;
         }
         [HttpPost]
         public async Task<IActionResult> Create(CreateProductRequest request)

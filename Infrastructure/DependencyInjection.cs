@@ -23,6 +23,7 @@ namespace Infrastructure
             //When a class asks for IUnitOfWork, create a UnitOfWork object.
             services.AddScoped<IUnitOfWork,UnitOfWork>();
             services.AddScoped<IProductRepository, ProductRepository>();
+            services.AddScoped<ICategoryRepository, CategoryRepository>();
             //
             //
             return services;
