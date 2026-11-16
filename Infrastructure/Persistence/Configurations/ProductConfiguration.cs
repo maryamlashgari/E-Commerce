@@ -20,6 +20,7 @@ namespace Infrastructure.Persistence.Configurations
                    .WithMany()
                    .HasForeignKey(f => f.CategoryId)
                    .IsRequired();
+            builder.HasQueryFilter(p => !p.IsDeleted);
         }
     }
 }
