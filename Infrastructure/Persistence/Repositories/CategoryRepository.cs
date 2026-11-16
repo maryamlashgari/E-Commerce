@@ -1,5 +1,6 @@
 ﻿using Application.Interfaces.Repositories;
 using Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -26,7 +27,7 @@ namespace Infrastructure.Persistence.Repositories
 
         public Task<Category?> GetByIdAsync(int id)
         {
-            throw new NotImplementedException();
+            return _context.Categories.FirstOrDefaultAsync(c => c.Id == id);
         }
 
         public Task UpdateAsync(Category category)

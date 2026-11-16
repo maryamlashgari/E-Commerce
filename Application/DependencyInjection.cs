@@ -1,5 +1,6 @@
 ﻿using Application.Features.Categories.CreateCategory;
 using Application.Features.Products.CreateProcuct;
+using Application.Features.Products.UpdateProduct;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -12,6 +13,7 @@ namespace Application
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
             services.AddScoped<CreateProductHandler >();
+            services.AddScoped<UpdateProductHandler >();
             services.AddScoped<CreateCategoryHandler >();
             return services;
         }

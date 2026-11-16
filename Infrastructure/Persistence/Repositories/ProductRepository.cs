@@ -1,5 +1,6 @@
 ﻿using Application.Interfaces.Repositories;
 using Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -13,25 +14,20 @@ namespace Infrastructure.Persistence.Repositories
         {
             _context = context;
         }
+        public async Task<Product?> GetByIdAsync(int id)
+        {
+            return await  _context.Products.FirstOrDefaultAsync(p=>p.Id == id);
+        }
 
         public async Task AddAsync(Product product)
         {
             await _context.Products.AddAsync(product);
         }
 
-        public Task DeleteAsync(Product product)
+        public  void Delete(Product product)
         {
-            throw new NotImplementedException();
+             _context.Products.Remove(product);
         }
 
-        public Task<Product?> GetByIdAsync(int id)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task UpdateAsync(Product product)
-        {
-            throw new NotImplementedException();
-        }
     }
 }
