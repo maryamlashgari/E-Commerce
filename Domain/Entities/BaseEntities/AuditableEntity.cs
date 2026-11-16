@@ -8,5 +8,7 @@ namespace Domain.Entities.BaseEntities
     {
         public DateTime CreatedAt { get; protected set; }
         public DateTime? ModifiedAt { get; protected set; }
+        public bool IsDeleted { get; set; }
+        public DateTime? DeletedAt { get; set; }
     }
 }

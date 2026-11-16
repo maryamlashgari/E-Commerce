@@ -49,6 +49,13 @@ namespace Domain.Entities
 
         public void Update(int categoryId, string name, string description, decimal price, int stockQuantity)
         {
+            if (categoryId == CategoryId &&
+                name == Name &&
+                description == Description &&
+                price == Price)
+            {
+                return;
+            }
             Validate(name, price, stockQuantity);
             CategoryId = categoryId;
             Name = name;
@@ -56,6 +63,22 @@ namespace Domain.Entities
             Price = price;
             StockQuantity = stockQuantity;
             ModifiedAt = DateTime.UtcNow;
+        }
+
+        public void Delete()
+        {
+            if (IsDeleted)
+                return;
+            IsDeleted = true;
+            DeletedAt = DateTime.UtcNow;
+        }
+
+        public void Restore()
+        {
+            if (!IsDeleted)
+                return;
+            IsDeleted = false;
+            DeletedAt = null;
         }
     }
 }
