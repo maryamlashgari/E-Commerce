@@ -1,4 +1,5 @@
 ﻿using Application.Features.Products.CreateProcuct;
+using Application.Features.Products.DeleteProduct;
 using Application.Features.Products.UpdateProduct;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,12 +11,15 @@ namespace UI.Controllers
     {
         private readonly CreateProductHandler _createProductHandler;
         private readonly UpdateProductHandler _updateProductHandler;
+        private readonly DeleteProductHandler _deleteProductHandler;
 
         public ProductsController(CreateProductHandler createProductHandler,
-            UpdateProductHandler updateProductHandler)
+            UpdateProductHandler updateProductHandler,
+            DeleteProductHandler deleteProductHandler)
         {
             _createProductHandler = createProductHandler;
             _updateProductHandler = updateProductHandler;
+            _deleteProductHandler = deleteProductHandler;
         }
         [HttpPost]
         public async Task<IActionResult> Create(CreateProductRequest request)
@@ -31,6 +35,12 @@ namespace UI.Controllers
             return Ok(responce);
         }
 
+        [HttpPatch]
+        public async Task<IActionResult> Delete(DeleteProductRequest request)
+        {
+            var response = await _deleteProductHandler.Handle(request);
+            return Ok(response);
+        }
     }
 
 }

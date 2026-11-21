@@ -9,6 +9,5 @@ namespace Application.Interfaces.Repositories
     {
         Task<Product?> GetByIdAsync(int id);
         Task AddAsync(Product product);
-        void Delete(Product product);
     }
 }
