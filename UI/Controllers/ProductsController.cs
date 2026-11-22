@@ -35,10 +35,10 @@ namespace UI.Controllers
             return Ok(responce);
         }
 
-        [HttpPatch]
-        public async Task<IActionResult> Delete(DeleteProductRequest request)
+        [HttpDelete("{Id}")]
+        public async Task<IActionResult> Delete(int Id)
         {
-            var response = await _deleteProductHandler.Handle(request);
+            var response = await _deleteProductHandler.Handle(new DeleteProductRequest() { ProductId = Id });
             return Ok(response);
         }
     }

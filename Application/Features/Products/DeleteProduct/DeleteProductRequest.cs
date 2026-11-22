@@ -8,4 +8,4 @@ namespace Application.Features.Products.DeleteProduct
     {
         public int ProductId { get; set; }
     }
-}
+}   
