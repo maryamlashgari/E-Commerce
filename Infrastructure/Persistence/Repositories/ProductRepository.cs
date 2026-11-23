@@ -18,6 +18,10 @@ namespace Infrastructure.Persistence.Repositories
         {
             return await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
         }
+        public async Task<Product?> GetByIdToRestoreAsync(int id)
+        {
+            return await _context.Products.IgnoreQueryFilters().FirstOrDefaultAsync(p => p.Id == id);
+        }
 
         public async Task AddAsync(Product product)
         {

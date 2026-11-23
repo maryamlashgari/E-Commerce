@@ -1,6 +1,7 @@
 ﻿using Application.Features.Products.CreateProcuct;
 using Application.Features.Products.DeleteProduct;
 using Application.Features.Products.GetAllProducts;
+using Application.Features.Products.RestoreProduct;
 using Application.Features.Products.UpdateProduct;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,23 +15,27 @@ namespace UI.Controllers
         private readonly UpdateProductHandler _updateProductHandler;
         private readonly DeleteProductHandler _deleteProductHandler;
         private readonly GetAllProductsHandler _getAllProductsHandler;
+        private readonly RestoreProductHandler _restoreProductHandler;
 
         public ProductsController(CreateProductHandler createProductHandler,
             UpdateProductHandler updateProductHandler,
             DeleteProductHandler deleteProductHandler,
-            GetAllProductsHandler getAllProductsHandler)
+            GetAllProductsHandler getAllProductsHandler,
+            RestoreProductHandler restoreProductHandler
+            )
         {
             _createProductHandler = createProductHandler;
             _updateProductHandler = updateProductHandler;
             _deleteProductHandler = deleteProductHandler;
             _getAllProductsHandler = getAllProductsHandler;
+            _restoreProductHandler = restoreProductHandler;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAllProducts()
         {
             var response = await _getAllProductsHandler.Handle();
-            return Ok(response); 
+            return Ok(response);
         }
 
         [HttpPost]
@@ -51,6 +56,13 @@ namespace UI.Controllers
         public async Task<IActionResult> Delete(int Id)
         {
             var response = await _deleteProductHandler.Handle(new DeleteProductRequest() { ProductId = Id });
+            return Ok(response);
+        }
+
+        [HttpPatch("{Id}")]
+        public async Task<IActionResult> Restore(int Id)
+        {
+            var response = await _restoreProductHandler.Handle(new RestoreProductRequest { ProductId = Id });
             return Ok(response);
         }
     }

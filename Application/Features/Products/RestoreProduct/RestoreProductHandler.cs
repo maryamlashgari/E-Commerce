@@ -19,10 +19,11 @@ namespace Application.Features.Products.RestoreProduct
 
         public async Task<RestoreProductResponse> Handle(RestoreProductRequest request)
         {
-            var product = await _productRepository.GetByIdAsync(request.ProductId);
+            var product = await _productRepository.GetByIdToRestoreAsync(request.ProductId);
             if (product is null)
                 throw new Exception("Product Not Found!!");
             product.Restore();
+            await _unitOfWork.SaveChangesAsync();
             return new RestoreProductResponse() { ProductId = request.ProductId };
         }
     }
