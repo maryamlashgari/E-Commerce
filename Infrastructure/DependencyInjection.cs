@@ -1,6 +1,8 @@
-﻿using Application.Interfaces.Repositories;
+﻿using Application.Interfaces.Queries;
+using Application.Interfaces.Repositories;
 using Application.Interfaces.UnitOfWork;
 using Infrastructure.Persistence;
+using Infrastructure.Persistence.Queries;
 using Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -25,6 +27,7 @@ namespace Infrastructure
             //When a class asks for IUnitOfWork, create a UnitOfWork object.
             services.AddScoped<IUnitOfWork,UnitOfWork>();
             services.AddScoped<IProductRepository, ProductRepository>();
+            services.AddScoped<IProductQueries, ProductQueries>();
             services.AddScoped<ICategoryRepository, CategoryRepository>();
             //
             //

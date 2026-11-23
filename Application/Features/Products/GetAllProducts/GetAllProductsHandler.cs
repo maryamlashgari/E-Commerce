@@ -1,4 +1,5 @@
-﻿using Application.Interfaces.Repositories;
+﻿using Application.Interfaces.Queries;
+using Application.Interfaces.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -7,16 +8,16 @@ namespace Application.Features.Products.GetAllProducts
 {
     public class GetAllProductsHandler
     {
-        private readonly IProductRepository _productRepository;
+        private readonly IProductQueries _productQueries ;
 
-        public GetAllProductsHandler(IProductRepository productRepository)
+        public GetAllProductsHandler(IProductQueries productQueries)
         {
-            _productRepository = productRepository;
+            _productQueries = productQueries;
         }
 
-        public async Task<GetAllProductsResponse> Handle()
+        public async Task<List<GetAllProductsResponse>> Handle()
         {
-            return new GetAllProductsResponse() { Products = await _productRepository.GetAllProductsAsync() };
+            return  await _productQueries.GetAllAsync();
         }
     }
 }
