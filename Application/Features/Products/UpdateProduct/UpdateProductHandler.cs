@@ -35,7 +35,7 @@ namespace Application.Features.Products.UpdateProduct
             product.Update(request.CategoryId, request.Name, request.Description,
                 request.Price, request.StockQuantity);
             await _unitOfWork.SaveChangesAsync();
-            return new UpdateProductResponse() { ProductId = product.Id };
+            return new UpdateProductResponse { ProductId = product.Id };
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Application.Features.Products.CreateProcuct;
 using Application.Features.Products.DeleteProduct;
+using Application.Features.Products.GetAllProducts;
 using Application.Features.Products.UpdateProduct;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,15 +13,26 @@ namespace UI.Controllers
         private readonly CreateProductHandler _createProductHandler;
         private readonly UpdateProductHandler _updateProductHandler;
         private readonly DeleteProductHandler _deleteProductHandler;
+        private readonly GetAllProductsHandler _getAllProductsHandler;
 
         public ProductsController(CreateProductHandler createProductHandler,
             UpdateProductHandler updateProductHandler,
-            DeleteProductHandler deleteProductHandler)
+            DeleteProductHandler deleteProductHandler,
+            GetAllProductsHandler getAllProductsHandler)
         {
             _createProductHandler = createProductHandler;
             _updateProductHandler = updateProductHandler;
             _deleteProductHandler = deleteProductHandler;
+            _getAllProductsHandler = getAllProductsHandler;
         }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAllProducts()
+        {
+            var response = await _getAllProductsHandler.Handle();
+            return Ok(response); 
+        }
+
         [HttpPost]
         public async Task<IActionResult> Create(CreateProductRequest request)
         {

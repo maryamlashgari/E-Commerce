@@ -1,6 +1,7 @@
 ﻿using Application.Features.Categories.CreateCategory;
 using Application.Features.Products.CreateProcuct;
 using Application.Features.Products.DeleteProduct;
+using Application.Features.Products.GetAllProducts;
 using Application.Features.Products.RestoreProduct;
 using Application.Features.Products.UpdateProduct;
 using Microsoft.Extensions.DependencyInjection;
@@ -18,6 +19,7 @@ namespace Application
             services.AddScoped<UpdateProductHandler >();
             services.AddScoped<DeleteProductHandler >();
             services.AddScoped<RestoreProductHandler >();
+            services.AddScoped<GetAllProductsHandler >();
             services.AddScoped<CreateCategoryHandler >();
             return services;
         }

@@ -7,6 +7,7 @@ namespace Application.Interfaces.Repositories
 {
     public interface IProductRepository
     {
+        Task<List<Product>> GetAllProductsAsync();
         Task<Product?> GetByIdAsync(int id);
         Task AddAsync(Product product);
     }
