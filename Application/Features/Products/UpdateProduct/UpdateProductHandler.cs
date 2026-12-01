@@ -1,4 +1,5 @@
-﻿using Application.Interfaces.Repositories;
+﻿using Application.Exceptions;
+using Application.Interfaces.Repositories;
 using Application.Interfaces.UnitOfWork;
 
 namespace Application.Features.Products.UpdateProduct
@@ -24,7 +25,7 @@ namespace Application.Features.Products.UpdateProduct
 
             if (product is null)
             {
-                throw new Exception("Product Not Found!");
+                throw new NotFoundException("Product not found!");
             }
 
             var categroy = await _categoryRepository.GetByIdAsync(request.CategoryId);

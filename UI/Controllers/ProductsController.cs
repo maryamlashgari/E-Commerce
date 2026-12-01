@@ -42,27 +42,28 @@ namespace UI.Controllers
         public async Task<IActionResult> Create(CreateProductRequest request)
         {
             var response = await _createProductHandler.Handle(request);
-            return Ok(response);
+            return StatusCode(StatusCodes.Status201Created,response);
         }
 
-        [HttpPut]
-        public async Task<IActionResult> Update(UpdateProductRequest request)
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> Update(int id,UpdateProductRequest request)
         {
+            request.Id = id;
             var responce = await _updateProductHandler.Handle(request);
             return Ok(responce);
         }
 
-        [HttpDelete("{Id}")]
-        public async Task<IActionResult> Delete(int Id)
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> Delete(int id)
         {
-            var response = await _deleteProductHandler.Handle(new DeleteProductRequest() { ProductId = Id });
-            return Ok(response);
+            await _deleteProductHandler.Handle(new DeleteProductRequest() { ProductId = id });
+            return NoContent();
         }
 
-        [HttpPatch("{Id}")]
-        public async Task<IActionResult> Restore(int Id)
+        [HttpPatch("{id:int}/restore")]
+        public async Task<IActionResult> Restore(int id)
         {
-            var response = await _restoreProductHandler.Handle(new RestoreProductRequest { ProductId = Id });
+            var response = await _restoreProductHandler.Handle(new RestoreProductRequest { ProductId = id });
             return Ok(response);
         }
     }
