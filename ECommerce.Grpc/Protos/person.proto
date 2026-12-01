@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+option csharp_namespace = "ECommerce.Grpc";
+
+package person;
+
+service PersonService {
+
+    rpc CreatePerson (CreatePersonRequest)
+        returns (PersonResponse);
+
+    rpc GetPersonById (GetPersonByIdRequest)
+        returns (PersonResponse);
+
+    rpc GetAllPersons (GetAllPersonsRequest)
+        returns (GetAllPersonsResponse);
+
+    rpc UpdatePerson (UpdatePersonRequest)
+        returns (PersonResponse);
+
+    rpc DeletePerson (DeletePersonRequest)
+        returns (DeletePersonResponse);
+}
+
+message PersonResponse {
+    int32 id = 1;
+    string firstName = 2;
+    string lastName = 3;
+    string nationalCode = 4;
+    string birthDate = 5;
+}
+
+message CreatePersonRequest {
+    string firstName = 1;
+    string lastName = 2;
+    string nationalCode = 3;
+    string birthDate = 4;
+}
+
+message GetPersonByIdRequest {
+    int32 id = 1;
+}
+
+message GetAllPersonsRequest {
+}
+
+message GetAllPersonsResponse {
+    repeated PersonResponse persons = 1;
+}
+
+message UpdatePersonRequest {
+    int32 id = 1;
+    string firstName = 2;
+    string lastName = 3;
+    string nationalCode = 4;
+    string birthDate = 5;
+}
+
+message DeletePersonRequest {
+    int32 id = 1;
+}
+
+message DeletePersonResponse {
+    bool success = 1;
+}

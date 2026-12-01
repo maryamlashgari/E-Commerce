@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="Application/Application.csproj" Id="c4d82597-c769-4bd0-83bf-d973e845c198" />
   <Project Path="Domain/Domain.csproj" />
+  <Project Path="ECommerce.Grpc/ECommerce.Grpc.csproj" Id="f891e2bc-4c8c-4892-873f-b1f38605c7ce" />
   <Project Path="Infrastructure/Infrastructure.csproj" Id="ebc1ba81-48c6-4464-be8d-c7d5fb992ed5" />
   <Project Path="UI/UI.csproj" Id="f1cc968f-6441-4182-8360-2f8788d74973" />
 </Solution>
