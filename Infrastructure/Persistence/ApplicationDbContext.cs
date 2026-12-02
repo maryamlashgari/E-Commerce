@@ -18,6 +18,7 @@ namespace Infrastructure.Persistence
         }
         public DbSet<Product> Products => Set<Product>();
         public DbSet<Category> Categories => Set<Category>();
+        public DbSet<Person> Persons => Set<Person>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
