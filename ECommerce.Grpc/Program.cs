@@ -1,11 +1,15 @@
 using Application;
-using Infrastructure;
+using ECommerce.Grpc.Exceptions;
 using ECommerce.Grpc.Services;
+using Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddGrpc();
+builder.Services.AddGrpc(options =>
+{
+    options.Interceptors.Add<GlobalExceptionInterceptor>();
+});
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 

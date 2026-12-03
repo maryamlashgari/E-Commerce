@@ -1,4 +1,5 @@
-﻿using Application.Interfaces.Repositories;
+﻿using Application.Exceptions;
+using Application.Interfaces.Repositories;
 using Application.Interfaces.UnitOfWork;
 using Domain.Entities;
 using System;
@@ -23,13 +24,12 @@ namespace Application.Features.Persons.CreatePerson
         {
             if (await _personRepository.IsNationalCodeExist(request.NationalCode))
             {
-                throw new Exception("This NationalCode is already exist!!");
-                //TODO: We have to creat a new Exception DuplicateNationalCodeException
+                throw new DuplicateNationalCodeException("This NationalCode already exists.");
             }
             Person person = new(request.FirstName, request.LastName, request.NationalCode, request.BirthDate);
             await _personRepository.AddAsync(person);
             await _unitOfWork.SaveChangesAsync();
-            return new CreatePersonResponse{ PersonId = person.Id };
+            return new CreatePersonResponse { PersonId = person.Id };
         }
     }
 }
