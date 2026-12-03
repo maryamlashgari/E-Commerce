@@ -6,6 +6,13 @@ namespace ECommerce.Grpc.Exceptions
 {
     public class GlobalExceptionInterceptor : Interceptor
     {
+        private readonly ILogger<GlobalExceptionInterceptor> _logger;
+
+        public GlobalExceptionInterceptor(
+            ILogger<GlobalExceptionInterceptor> logger)
+        {
+            _logger = logger;
+        }
         public override async Task<TResponse> UnaryServerHandler<TRequest, TResponse>(TRequest request,
             ServerCallContext context, UnaryServerMethod<TRequest, TResponse> continuation)
         {
@@ -31,6 +38,8 @@ namespace ECommerce.Grpc.Exceptions
             catch (Exception ex)
             {
                 // Log exception
+                // TODO: Add Serilog
+                _logger.LogError(ex,"An unexpected error occurred while processing gRPC request.");
                 throw new RpcException(
                     new Status(StatusCode.Internal, "An internal server error occurred."));
             }
