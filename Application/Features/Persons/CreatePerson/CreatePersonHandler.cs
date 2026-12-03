@@ -1,0 +1,35 @@
+﻿using Application.Interfaces.Repositories;
+using Application.Interfaces.UnitOfWork;
+using Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+using System.Text;
+
+namespace Application.Features.Persons.CreatePerson
+{
+    public class CreatePersonHandler
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IPersonRepository _personRepository;
+
+        public CreatePersonHandler(IUnitOfWork unitOfWork, IPersonRepository personRepository)
+        {
+            _personRepository = personRepository;
+            _unitOfWork = unitOfWork;
+        }
+
+        public async Task<CreatePersonResponse> Handle(CreatePersonRequest request)
+        {
+            if (await _personRepository.IsNationalCodeExist(request.NationalCode))
+            {
+                throw new Exception("This NationalCode is already exist!!");
+                //TODO: We have to creat a new Exception DuplicateNationalCodeException
+            }
+            Person person = new(request.FirstName, request.LastName, request.NationalCode, request.BirthDate);
+            await _personRepository.AddAsync(person);
+            await _unitOfWork.SaveChangesAsync();
+            return new CreatePersonResponse{ PersonId = person.Id };
+        }
+    }
+}

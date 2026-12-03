@@ -29,5 +29,15 @@ namespace Infrastructure.Persistence.Repositories
         {
             return await _context.Persons.IgnoreQueryFilters().FirstOrDefaultAsync(p => p.Id == id);
         }
+
+        public async Task<Person?> GetByNationalCodeAsync(string nationalCode)
+        {
+            return await _context.Persons.FirstOrDefaultAsync(p => p.NationalCode == nationalCode);
+        }
+
+        public async Task<bool> IsNationalCodeExist(string nationalCode)
+        {
+            return await _context.Persons.IgnoreQueryFilters().AnyAsync(p => p.NationalCode == nationalCode);
+        }
     }
 }

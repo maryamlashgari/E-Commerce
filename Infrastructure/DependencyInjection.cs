@@ -29,6 +29,7 @@ namespace Infrastructure
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<IProductQueries, ProductQueries>();
             services.AddScoped<ICategoryRepository, CategoryRepository>();
+            services.AddScoped<IPersonRepository, PersonRepository>();
             //
             //
             return services;
