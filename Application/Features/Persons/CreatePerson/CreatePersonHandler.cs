@@ -32,7 +32,14 @@ namespace Application.Features.Persons.CreatePerson
                 Person person = new(request.FirstName, request.LastName, request.NationalCode, request.BirthDate);
                 await _personRepository.AddAsync(person);
                 await _unitOfWork.SaveChangesAsync();
-                return new CreatePersonResponse { PersonId = person.Id };
+                return new CreatePersonResponse
+                {
+                    Id = person.Id,
+                    FirstName = person.FirstName,
+                    LastName = person.LastName,
+                    NationalCode = person.NationalCode,
+                    BirthDate = person.BirthDate
+                };
             }
             catch (DomainValidationException ex)
             {

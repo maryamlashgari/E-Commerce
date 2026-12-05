@@ -41,13 +41,20 @@ namespace ECommerce.Grpc.Services
                 BirthDate = ParseBirthDate(request.BirthDate)
             };
             var result = await _createPersonHandler.Handle(applicationRequest);
-            return new PersonResponse { Id = result.PersonId };
+            return new PersonResponse
+            {
+                Id = result.Id,
+                FirstName = result.FirstName,
+                LastName = result.LastName,
+                NationalCode = result.NationalCode,
+                BirthDate = result.BirthDate?.ToString("yyyy-MM-dd") ?? ""
+            };
         }
 
         public override async Task<PersonResponse> GetPersonById(GetPersonByIdRequest request, ServerCallContext context)
         {
             var result = await _getPersonByIdHandler.Handle(
-               new Application.Features.Persons.GetPersonById.GetPersonByIdRequest { Id=request.Id}
+               new Application.Features.Persons.GetPersonById.GetPersonByIdRequest { Id = request.Id }
                );
             return new PersonResponse
             {
