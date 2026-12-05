@@ -1,4 +1,5 @@
 ﻿using Application.Features.Persons.CreatePerson;
+using Application.Features.Persons.GetAllPersons;
 using Application.Features.Persons.UpdatePerson;
 using Azure.Core;
 using Grpc.Core;
@@ -10,11 +11,16 @@ namespace ECommerce.Grpc.Services
     {
         private readonly CreatePersonHandler _createPersonHandler;
         private readonly UpdatePersonHandler _updatePersonHandler;
+        private readonly GetAllPersonsHandler _getAllPersonsHandler;
 
-        public PersonGrpcService(CreatePersonHandler createPersonHandler, UpdatePersonHandler updatePersonHandler)
+        public PersonGrpcService(CreatePersonHandler createPersonHandler,
+            UpdatePersonHandler updatePersonHandler,
+            GetAllPersonsHandler getAllPersonsHandler
+            )
         {
             _createPersonHandler = createPersonHandler;
             _updatePersonHandler = updatePersonHandler;
+            _getAllPersonsHandler = getAllPersonsHandler;
         }
         public async override Task<PersonResponse> CreatePerson(CreatePersonRequest request,
             ServerCallContext context)
@@ -30,24 +36,25 @@ namespace ECommerce.Grpc.Services
             return new PersonResponse { Id = result.PersonId };
         }
 
-        public DateOnly? ParseBirthDate(string date)
+
+        public override async Task<GetAllPersonsResponse> GetAllPersons(GetAllPersonsRequest request,
+            ServerCallContext context)
         {
-            if (string.IsNullOrWhiteSpace(date))
-                return null;
+            var result = await _getAllPersonsHandler.Handle();
+            var response = new GetAllPersonsResponse();
 
-            if (!DateOnly.TryParseExact(
-                date,
-                "yyyy-MM-dd",
-                CultureInfo.InvariantCulture,
-                DateTimeStyles.None,
-                out var outDate))
-            {
-                throw new RpcException(
-                    new Status(StatusCode.InvalidArgument, "Invalid  date format."));
-            }
-            return outDate;
+            response.Persons.AddRange(
+                result.Select(p => new PersonResponse
+                {
+                    FirstName = p.FirstName,
+                    LastName = p.LastName,
+                    NationalCode = p.NationalCode,
+                    BirthDate = p.BirthDate?.ToString("yyyy-MM-DD") ?? "",
+                })
+            );
+
+            return response;
         }
-
         public async override Task<PersonResponse> UpdatePerson(UpdatePersonRequest request,
             ServerCallContext context)
         {
@@ -69,5 +76,23 @@ namespace ECommerce.Grpc.Services
                 BirthDate = result.BirthDate?.ToString("yyyy-MM-dd") ?? ""
             };
         }
+        public DateOnly? ParseBirthDate(string date)
+        {
+            if (string.IsNullOrWhiteSpace(date))
+                return null;
+
+            if (!DateOnly.TryParseExact(
+                date,
+                "yyyy-MM-dd",
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
+                out var outDate))
+            {
+                throw new RpcException(
+                    new Status(StatusCode.InvalidArgument, "Invalid  date format."));
+            }
+            return outDate;
+        }
+
     }
 }

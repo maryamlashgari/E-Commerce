@@ -19,17 +19,19 @@ namespace Infrastructure
         public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
         {
             //Dear ASP.NET Core, whenever someone needs an ApplicationDbContext, this is how you should create it.
-            services.AddDbContext<ApplicationDbContext>(options => {
+            services.AddDbContext<ApplicationDbContext>(options =>
+            {
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
                 options.LogTo(Console.WriteLine, LogLevel.Information);
             });
 
             //When a class asks for IUnitOfWork, create a UnitOfWork object.
-            services.AddScoped<IUnitOfWork,UnitOfWork>();
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<IProductQueries, ProductQueries>();
             services.AddScoped<ICategoryRepository, CategoryRepository>();
             services.AddScoped<IPersonRepository, PersonRepository>();
+            services.AddScoped<IPersonQueries, PersonQueries>();
             //
             //
             return services;

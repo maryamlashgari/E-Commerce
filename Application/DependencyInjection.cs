@@ -1,5 +1,6 @@
 ﻿using Application.Features.Categories.CreateCategory;
 using Application.Features.Persons.CreatePerson;
+using Application.Features.Persons.GetAllPersons;
 using Application.Features.Persons.UpdatePerson;
 using Application.Features.Products.CreateProcuct;
 using Application.Features.Products.DeleteProduct;
@@ -25,6 +26,7 @@ namespace Application
             services.AddScoped<CreateCategoryHandler >();
             services.AddScoped<CreatePersonHandler >();
             services.AddScoped<UpdatePersonHandler >();
+            services.AddScoped<GetAllPersonsHandler >();
             return services;
         }
     }
