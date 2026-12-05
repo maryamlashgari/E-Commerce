@@ -19,7 +19,7 @@ namespace Domain.Entities
         {
         }
 
-        public static void Validate(string firstName, string lastName, string nationalCode,DateOnly? birthDate)
+        public static void Validate(string firstName, string lastName, string nationalCode, DateOnly? birthDate)
         {
             if (string.IsNullOrWhiteSpace(firstName))
                 throw new InvalidOperationException(nameof(firstName));
@@ -31,7 +31,7 @@ namespace Domain.Entities
             {
                 throw new InvalidOperationException(nameof(nationalCode));
             }
-            if(birthDate.HasValue && birthDate > DateOnly.FromDateTime(DateTime.Today))
+            if (birthDate.HasValue && birthDate > DateOnly.FromDateTime(DateTime.Today))
                 throw new InvalidOperationException(nameof(birthDate));
         }
 
@@ -60,6 +60,14 @@ namespace Domain.Entities
             NationalCode = nationalCode;
             BirthDate = birthDate;
             ModifiedAt = DateTime.UtcNow;
+        }
+
+        public void Delete()
+        {
+            if (IsDeleted)
+                return;
+            IsDeleted = true;
+            DeletedAt = DateTime.UtcNow;
         }
     }
 }

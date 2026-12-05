@@ -1,6 +1,6 @@
 ﻿using Application.Interfaces.Queries;
 using Application.Interfaces.Repositories;
-using Application.ReadModels.Products;
+using Application.ReadModels.Persons;
 using System;
 using System.Collections.Generic;
 using System.Text;

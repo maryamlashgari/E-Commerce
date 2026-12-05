@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Application.ReadModels.Products
+namespace Application.ReadModels.Persons
 {
     public class GetAllProductsReadModel
     {

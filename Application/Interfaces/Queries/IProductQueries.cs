@@ -1,5 +1,5 @@
 ﻿using Application.Features.Products.GetAllProducts;
-using Application.ReadModels.Products;
+using Application.ReadModels.Persons;
 using System;
 using System.Collections.Generic;
 using System.Text;

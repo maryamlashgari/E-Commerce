@@ -1,6 +1,6 @@
 ﻿using Application.Features.Products.GetAllProducts;
 using Application.Interfaces.Queries;
-using Application.ReadModels.Products;
+using Application.ReadModels.Persons;
 using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using System;
