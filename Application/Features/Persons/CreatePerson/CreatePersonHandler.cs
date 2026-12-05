@@ -2,6 +2,7 @@
 using Application.Interfaces.Repositories;
 using Application.Interfaces.UnitOfWork;
 using Domain.Entities;
+using Domain.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
@@ -26,10 +27,17 @@ namespace Application.Features.Persons.CreatePerson
             {
                 throw new DuplicateNationalCodeException("This NationalCode already exists.");
             }
-            Person person = new(request.FirstName, request.LastName, request.NationalCode, request.BirthDate);
-            await _personRepository.AddAsync(person);
-            await _unitOfWork.SaveChangesAsync();
-            return new CreatePersonResponse { PersonId = person.Id };
+            try
+            {
+                Person person = new(request.FirstName, request.LastName, request.NationalCode, request.BirthDate);
+                await _personRepository.AddAsync(person);
+                await _unitOfWork.SaveChangesAsync();
+                return new CreatePersonResponse { PersonId = person.Id };
+            }
+            catch (DomainValidationException ex)
+            {
+                throw new BadRequestException(ex.Message);
+            }
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Domain.Entities.BaseEntities;
 using Domain.Entities.Validators;
+using Domain.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -22,17 +23,17 @@ namespace Domain.Entities
         public static void Validate(string firstName, string lastName, string nationalCode, DateOnly? birthDate)
         {
             if (string.IsNullOrWhiteSpace(firstName))
-                throw new InvalidOperationException(nameof(firstName));
+                throw new DomainValidationException("FirstName can't be emplty.");
 
             if (string.IsNullOrWhiteSpace(lastName))
-                throw new InvalidOperationException(nameof(lastName));
+                throw new DomainValidationException("LastName can't be emplty.");
 
             if (!NationalCodeValidator.IsValid(nationalCode))
             {
-                throw new InvalidOperationException(nameof(nationalCode));
+                throw new DomainValidationException("NationalCode is invalid.");
             }
             if (birthDate.HasValue && birthDate > DateOnly.FromDateTime(DateTime.Today))
-                throw new InvalidOperationException(nameof(birthDate));
+                throw new DomainValidationException("BirthDate is invalid.");
         }
 
         public Person(string firstName, string lastName, string nationalCode, DateOnly? birthDate)
