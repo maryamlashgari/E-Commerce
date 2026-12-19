@@ -28,7 +28,12 @@ namespace Infrastructure.Persistence.Queries
         {
             var category = await _context.Categories.AsNoTracking()
                 .FirstOrDefaultAsync(c => c.Id == id);
-            return new GetCategoryByIdReadModel { Name = category.Name, Description = category.Description };
+            return new GetCategoryByIdReadModel
+            {
+                Id = category.Id,
+                Name = category.Name,
+                Description = category.Description
+            };
         }
     }
 }

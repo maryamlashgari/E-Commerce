@@ -23,7 +23,7 @@ namespace Application.Features.Categories.DeleteCategory
             var category = await _categoryRepository.GetByIdAsync(request.Id);
             if (category is null)
             {
-                throw new NotFoundException();
+                throw new NotFoundException($"The Category With Id: {request.Id} Not Found!!");
             }
 
             category.Delete();
