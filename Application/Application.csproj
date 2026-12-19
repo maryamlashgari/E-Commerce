@@ -12,6 +12,9 @@
 
   <ItemGroup>
     <Folder Include="Common\" />
+    <Folder Include="Features\Categories\GetAllCategories\" />
+    <Folder Include="Features\Categories\GetCategoryById\" />
+    <Folder Include="Features\Categories\UpdateCategory\" />
     <Folder Include="Services\" />
   </ItemGroup>
 

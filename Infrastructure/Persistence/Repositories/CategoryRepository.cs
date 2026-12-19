@@ -20,11 +20,6 @@ namespace Infrastructure.Persistence.Repositories
             await _context.Categories.AddAsync(category);
         }
 
-        public Task DeleteAsync(Category category)
-        {
-            throw new NotImplementedException();
-        }
-
         public Task<Category?> GetByIdAsync(int id)
         {
             return _context.Categories.FirstOrDefaultAsync(c => c.Id == id);

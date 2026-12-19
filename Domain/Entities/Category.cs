@@ -36,5 +36,12 @@ namespace Domain.Entities
             Description = description.Trim();
             ModifiedAt = DateTime.UtcNow;
         }
+
+        public void Delete()
+        {
+            if(IsDeleted ) return;
+            IsDeleted= true;
+            DeletedAt = DateTime.UtcNow;
+        }
     }
 }
