@@ -1,4 +1,5 @@
 ﻿using Domain.Entities.BaseEntities;
+using Domain.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -23,9 +24,9 @@ namespace Domain.Entities
         private static void Validate(string name, string description)
         {
             if (string.IsNullOrWhiteSpace(name))
-                throw new InvalidOperationException("Category name is required");
+                throw new DomainValidationException("Category name is required");
             if (string.IsNullOrWhiteSpace(description))
-                throw new InvalidOperationException("Category description is required");
+                throw new DomainValidationException("Category description is required");
         }
 
         public void Update(string name, string description)
