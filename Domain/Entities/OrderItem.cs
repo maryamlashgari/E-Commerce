@@ -44,5 +44,10 @@ namespace Domain.Entities
             UnitPrice = unitPrice;
             CreatedAt = DateTime.Now;
         }
+
+        public void ChangeQuantity(int quantity)
+        {
+            Quantity = quantity;
+        }
     }
 }

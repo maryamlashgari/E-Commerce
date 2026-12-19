@@ -72,6 +72,16 @@ namespace Domain.Entities
             ReCalculateTotalAmount();
         }
 
+        public void ChangeOrderItemQuantity(int orderItemId, int quantity)
+        {
+            var orderItem = _orderItems.FirstOrDefault(o => o.Id == orderItemId);
+            if (orderItem != null)
+            {
+                throw new InvalidOperationException("ddkdkd");
+            }
+            orderItem.ChangeQuantity(quantity);
+        }
+
         public void Pay()
         {
             ChangeOrderStatus(StatusEnum.Paid);
