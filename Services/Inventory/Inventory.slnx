@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Src/">
+    <Project Path="Src/Inventory.API/Inventory.API.csproj" />
+    <Project Path="Src/Inventory.Application/Inventory.Application.csproj" />
+    <Project Path="Src/Inventory.Domain/Inventory.Domain.csproj" />
+    <Project Path="Src/Inventory.Infrastructure/Inventory.Infrastructure.csproj" />
+  </Folder>
+</Solution>
