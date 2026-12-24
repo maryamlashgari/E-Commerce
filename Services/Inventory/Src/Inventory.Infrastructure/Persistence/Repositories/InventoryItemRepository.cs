@@ -1,5 +1,6 @@
 ﻿using Inventory.Application.Interfaces.UnitOfWork.Repositories;
 using Inventory.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,21 +15,15 @@ namespace Inventory.Infrastructure.Persistence.Repositories
         {
             _dbContext = dbContext;
         }
-        public InventoryItem Create(InventoryItem item)
+        public async Task<InventoryItem> AddAsync(InventoryItem item)
         {
-            _dbContext.Add(item);
-            _dbContext.SaveChanges();
+            await _dbContext.AddAsync(item);
             return item;
         }
 
-        public void Delete(InventoryItem item)
+        public async Task<InventoryItem?> GetById(int id)
         {
-            throw new NotImplementedException();
-        }
-
-        public InventoryItem Update(InventoryItem item)
-        {
-            throw new NotImplementedException();
+            return await _dbContext.InventoryItems.FirstOrDefaultAsync(i => i.Id == id);
         }
     }
 }

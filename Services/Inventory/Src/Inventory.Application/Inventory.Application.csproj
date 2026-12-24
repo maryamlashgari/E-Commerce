@@ -4,6 +4,13 @@
     <ProjectReference Include="..\Inventory.Domain\Inventory.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Features\InventoryItems\DeleteInventoryItem\" />
+    <Folder Include="Features\InventoryItems\GetAllInventoryItems\" />
+    <Folder Include="Features\InventoryItems\GetInventoryItemById\" />
+    <Folder Include="Features\InventoryItems\UpdateInventoryItem\" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>

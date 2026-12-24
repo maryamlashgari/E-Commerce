@@ -8,8 +8,7 @@ namespace Inventory.Application.Interfaces.UnitOfWork.Repositories
     public interface IInventoryItemRepository
     {
 
-        InventoryItem Create(InventoryItem item);
-        InventoryItem Update(InventoryItem item);
-        void Delete(InventoryItem item);
+        Task<InventoryItem> AddAsync(InventoryItem item);
+        Task<InventoryItem?> GetById(int id);
     }
 }
