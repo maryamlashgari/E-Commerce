@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Infrastructure.Persistence.Configurations
 {
-    public class PersonConfigurations : IEntityTypeConfiguration<Person>
+    internal class PersonConfigurations : IEntityTypeConfiguration<Person>
     {
         public void Configure(EntityTypeBuilder<Person> builder)
         {

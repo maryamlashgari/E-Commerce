@@ -1,14 +1,13 @@
-﻿using Inventory.Domain.Exceptions;
+﻿using Inventory.Domain.Entities.BaseEntities;
+using Inventory.Domain.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Inventory.Domain.Entities
 {
-    public class InventoryItem
+    public class InventoryItem:AuditableEntity
     {
-        public int Id { get; private set; }
-
         public int ProductId { get; private set; }
 
         public int Quantity { get; private set; }
