@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Inventory.Application.Interfaces.UnitOfWork.Repositories
+namespace Inventory.Application.Interfaces.Repositories
 {
     public interface IInventoryItemRepository
     {

@@ -7,8 +7,6 @@
   <ItemGroup>
     <Folder Include="Features\InventoryItems\DeleteInventoryItem\" />
     <Folder Include="Features\InventoryItems\GetAllInventoryItems\" />
-    <Folder Include="Features\InventoryItems\GetInventoryItemById\" />
-    <Folder Include="Features\InventoryItems\UpdateInventoryItem\" />
   </ItemGroup>
 
   <PropertyGroup>

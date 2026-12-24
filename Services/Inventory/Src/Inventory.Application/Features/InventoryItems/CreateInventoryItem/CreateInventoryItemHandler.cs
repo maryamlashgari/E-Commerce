@@ -1,5 +1,5 @@
 ﻿using Inventory.Application.Interfaces.UnitOfWork;
-using Inventory.Application.Interfaces.UnitOfWork.Repositories;
+using Inventory.Application.Interfaces.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Text;

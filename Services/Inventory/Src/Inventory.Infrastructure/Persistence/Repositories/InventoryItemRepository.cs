@@ -1,4 +1,4 @@
-﻿using Inventory.Application.Interfaces.UnitOfWork.Repositories;
+﻿using Inventory.Application.Interfaces.Repositories;
 using Inventory.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using System;

@@ -46,5 +46,17 @@ namespace Inventory.Domain.Entities
 
             Quantity -= quantity;
         }
+
+        public void Update(int productId, int quantity)
+        {
+            if (productId <= 0)
+                throw new DomainValidationException("Invalid ProductId");
+
+            if (quantity < 0)
+                throw new DomainValidationException("Quantity cannot be negative");
+
+            ProductId = productId;
+            Quantity = quantity;
+        }
     }
 }
