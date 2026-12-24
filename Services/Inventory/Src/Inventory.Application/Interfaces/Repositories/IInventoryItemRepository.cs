@@ -9,6 +9,6 @@ namespace Inventory.Application.Interfaces.Repositories
     {
 
         Task<InventoryItem> AddAsync(InventoryItem item);
-        Task<InventoryItem?> GetById(int id);
+        Task<InventoryItem?> GetByIdAsync(int id);
     }
 }

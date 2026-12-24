@@ -58,5 +58,13 @@ namespace Inventory.Domain.Entities
             ProductId = productId;
             Quantity = quantity;
         }
+
+        public void Delete()
+        {
+            if (IsDeleted)
+                return;
+            IsDeleted = true;
+            DeletedAt = DateTime.UtcNow;
+        }
     }
 }
