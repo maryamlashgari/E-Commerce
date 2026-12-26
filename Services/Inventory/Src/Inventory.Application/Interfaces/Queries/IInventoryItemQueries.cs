@@ -9,6 +9,7 @@ namespace Inventory.Application.Interfaces.Queries
     public interface IInventoryItemQueries
     {
         Task<GetInventoryItemByIdReadModel> GetByIdAsync(int id);
+        Task<GetInventoryItemByIdReadModel> GetByProductIdAsync(int productId);
         Task<List<GetAllInventoryItemReadModel>> GetAllAsync();
     }
 }

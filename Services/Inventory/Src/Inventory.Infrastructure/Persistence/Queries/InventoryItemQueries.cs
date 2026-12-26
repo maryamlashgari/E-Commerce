@@ -34,5 +34,16 @@ namespace Inventory.Infrastructure.Persistence.Queries
                 Quantity = inventoryItem.Quantity
             };
         }
+
+        public async Task<GetInventoryItemByProductIdReadModel> GetByProductIdAsync(int productId)
+        {
+            var inventoryItem = await _dbContext.InventoryItems.AsNoTracking().FirstOrDefaultAsync(i => i.ProductId == productId);
+            return new GetInventoryItemByProductIdReadModel()
+            {
+                Id = inventoryItem.Id,
+                ProductId = inventoryItem.ProductId,
+                Quantity = inventoryItem.Quantity
+            };
+        }
     }
 }
