@@ -1,5 +1,5 @@
 ﻿using Inventory.Application.Interfaces.UnitOfWork;
-using Inventory.Application.Interfaces.UnitOfWork.Repositories;
+using Inventory.Application.Interfaces.Repositories;
 using Inventory.Infrastructure.Persistence;
 using Inventory.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +9,8 @@ using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Inventory.Application.Interfaces.Queries;
+using Inventory.Infrastructure.Persistence.Queries;
 
 namespace Inventory.Infrastructure
 {
@@ -24,6 +26,7 @@ namespace Inventory.Infrastructure
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IInventoryItemRepository, InventoryItemRepository>();
+            services.AddScoped<IInventoryItemQueries, InventoryItemQueries>();
 
 
             return services;

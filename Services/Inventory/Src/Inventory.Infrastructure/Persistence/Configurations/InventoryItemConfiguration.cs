@@ -12,6 +12,7 @@ namespace Inventory.Infrastructure.Persistence.Configurations
         public void Configure(EntityTypeBuilder<InventoryItem> builder)
         {
             builder.ToTable("InventoryItems");
+            builder.HasIndex(x => x.ProductId).IsUnique();
         }
     }
 }
