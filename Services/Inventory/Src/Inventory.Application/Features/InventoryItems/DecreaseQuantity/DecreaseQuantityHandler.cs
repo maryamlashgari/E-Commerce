@@ -26,6 +26,7 @@ namespace Inventory.Application.Features.InventoryItems.DecreaseQuantity
                 throw new NotFoundException($"The product with Id: {request.ProductId} Not Found!!!");
 
             inventoryItem.Decrease(request.Quantity);
+            await _unitOfWork.SaveChangesAsync();
             return new DecreaseQuantityResponse()
             {
                 ProductId = request.ProductId,

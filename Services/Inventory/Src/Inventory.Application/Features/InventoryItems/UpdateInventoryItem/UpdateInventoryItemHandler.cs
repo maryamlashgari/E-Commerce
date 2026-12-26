@@ -19,7 +19,7 @@ namespace Inventory.Application.Features.InventoryItems.UpdateInventoryItem
 
         public async Task<UpdateInventoryItemResponse> Handle(UpdateInventoryItemRequest request)
         {
-            var inventoryItem = await _inventoryItemRepository.GetById(request.Id);
+            var inventoryItem = await _inventoryItemRepository.GetByIdAsync(request.Id);
             if (inventoryItem == null)
             {
                 throw new NotFoundException($"Inventory Item with Id: {request.Id} Not Found!!");
