@@ -25,5 +25,10 @@ namespace Inventory.Infrastructure.Persistence.Repositories
         {
             return await _dbContext.InventoryItems.FirstOrDefaultAsync(i => i.Id == id);
         }
+
+        public async Task<InventoryItem?> GetByProductIdAsync(int productId)
+        {
+            return await _dbContext.InventoryItems.FirstOrDefaultAsync(i => i.ProductId == productId);
+        }
     }
 }

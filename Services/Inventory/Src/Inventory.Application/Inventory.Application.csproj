@@ -5,8 +5,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Features\InventoryItems\DeleteInventoryItem\" />
-    <Folder Include="Features\InventoryItems\GetAllInventoryItems\" />
+    <Folder Include="Features\InventoryItems\IncreaseQuantity\" />
   </ItemGroup>
 
   <PropertyGroup>
